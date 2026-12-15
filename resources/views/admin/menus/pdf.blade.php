@@ -52,6 +52,12 @@
         tbody tr:nth-child(even) td {
             background-color: #fff9fa;
         }
+        .menu-thumb {
+            width: 48px;
+            height: 36px;
+            display: block;
+            margin: 0 auto;
+        }
         .text-center {
             text-align: center;
         }
@@ -75,20 +81,35 @@
     <table>
         <thead>
             <tr>
-                <th class="text-center" style="width: 5%;">No</th>
-                <th style="width: 11%;">Kode</th>
-                <th style="width: 18%;">Nama Menu</th>
-                <th style="width: 13%;">Kategori</th>
-                <th class="text-right" style="width: 12%;">Harga</th>
-                <th style="width: 14%;">Level Pedas</th>
-                <th style="width: 27%;">Deskripsi</th>
+                <th class="text-center" style="width: 4%;">No</th>
+                <th style="width: 9%;">Kode</th>
+                <th class="text-center" style="width: 9%;">Gambar</th>
+                <th style="width: 16%;">Nama Menu</th>
+                <th style="width: 12%;">Kategori</th>
+                <th class="text-right" style="width: 11%;">Harga</th>
+                <th style="width: 13%;">Level Pedas</th>
+                <th style="width: 26%;">Deskripsi</th>
             </tr>
         </thead>
         <tbody>
             @forelse ($menus as $i => $menu)
+                @php
+                    $imgName = $menu->gambar ?? 'Bibimbap.jpg';
+                    $imgPath = public_path('images/' . $imgName);
+                    if (!file_exists($imgPath)) {
+                        $imgPath = public_path('images/Bibimbap.jpg');
+                    }
+                @endphp
                 <tr>
                     <td class="text-center">{{ $i + 1 }}</td>
                     <td class="bold">{{ $menu->kode_menu }}</td>
+                    <td class="text-center">
+                        @if (file_exists($imgPath))
+                            <img src="{{ $imgPath }}" alt="{{ $menu->nama_menu }}" class="menu-thumb">
+                        @else
+                            <span>-</span>
+                        @endif
+                    </td>
                     <td class="bold">{{ $menu->nama_menu }}</td>
                     <td>{{ $menu->kategori }}</td>
                     <td class="text-right">Rp {{ number_format($menu->harga, 0, ',', '.') }}</td>
@@ -97,7 +118,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" class="text-center" style="padding: 14px;">Belum ada data menu.</td>
+                    <td colspan="8" class="text-center" style="padding: 14px;">Belum ada data menu.</td>
                 </tr>
             @endforelse
         </tbody>
